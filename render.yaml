@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: noval-hosting-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        value: "6343891623"
+      - key: BOT_MODE
+        value: polling
+      - key: ANNOUNCE_CHANNEL
+        value: "@TEAMNOVALMETHOD"
+      - key: FORCE_CHANNEL_ID
+        sync: false
+      - key: FORCE_GROUP_ID
+        value: "@TEAMNOVALMETHOD"
